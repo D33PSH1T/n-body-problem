@@ -18,9 +18,8 @@
             <div id="simulation-info">
                 <div id="info-count"></div>
                 <div id="info-time"></div>
-                <div id="info-step"></div>
+                <div id="info-step" hidden></div>
                 <div id="info-error" hidden></div>
-                <div id="info-offscreen" hidden></div>
             </div>
             <button id="menu-toggle" aria-label="Einstellungen" aria-controls="sidebar" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20 M4 12H20 M4 18H20"/></svg>
@@ -35,22 +34,24 @@
                     <output id="mass-value" for="central-mass">100 : 1</output>
                     <input type="range" id="central-mass" min="0" max="4" step="0.1" value="2">
                     <div class="range-labels"><span>1 : 1</span><span>10.000 : 1</span></div>
-                    <p>Relativ zur Masse eines Planeten. Die Modell-Zeiteinheit wird je Massenverhältnis normiert. Kleine Verhältnisse können starke Wechselwirkungen erzeugen.</p>
                 </section>
                 <section id="sensitivity-settings" hidden>
+                    <label for="sensitivity-count">Körper pro System</label>
+                    <output id="sensitivity-value" for="sensitivity-count">3</output>
+                    <input type="range" id="sensitivity-count" min="3" max="10" step="1" value="3">
                     <label for="delta-x">Positionsversatz Δx</label>
                     <output id="dx-value" for="delta-x">0,2</output>
                     <input type="range" id="delta-x" min="0" max="10" step="0.01" value="0.2">
                     <div class="range-labels"><span>0</span><span>10</span></div>
-                    <p>Zehn unabhängige Dreikörpersysteme. Ein Körper startet bei x = i · Δx (i = 0 … 9). Nur Körper gleicher Farbe wechselwirken.</p>
-                    <div id="color-legend" aria-label="Startpositionen der zehn Systeme"></div>
                 </section>
                 <section id="prediction-settings" hidden>
+                    <label for="prediction-count">Körper pro System</label>
+                    <output id="prediction-value" for="prediction-count">3</output>
+                    <input type="range" id="prediction-count" min="3" max="10" step="1" value="3">
                     <label for="delta-t">Numerische Schrittweite Δt</label>
                     <output id="dt-value" for="delta-t">0,02 s</output>
                     <input type="range" id="delta-t" min="0" max="6" step="1" value="2">
                     <div class="range-labels"><span>0,1 s</span><span>0,001 s</span></div>
-                    <p>Beide Systeme starten identisch. Kleinere Schritte können die Näherung verbessern, garantieren aber keine langfristige Vorhersage.</p>
                     <p>Die Referenz mit Δt = 0,0005 s ist ebenfalls nur eine Näherung.</p>
                 </section>
             </aside>
@@ -60,7 +61,7 @@
             <div class="legend"><span class="ref-line"></span> Referenz · Δt = 0,0005 s</div>
             <div class="legend"><span class="trial-line"></span> Veränderbare Schrittweite</div>
             <h2>Maximale Positionsabweichung</h2>
-            <div id="error-value">ε = 0</div>
+            <div id="error-value">Δd max = 0</div>
             <canvas id="error-graph" aria-label="Maximale Positionsabweichung über der Simulationszeit"></canvas>
             <p class="graph-note">Abweichung zur numerischen Referenz, nicht zur exakten Lösung. Anzeige der letzten ca. 60 s Simulationszeit.</p>
         </section>

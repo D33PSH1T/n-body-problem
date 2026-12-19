@@ -29,8 +29,10 @@ function orbitSystem(data, settings) {
     return new Simulation(bodies, orbitStep, gravity);
 }
 
-function triple(data, color, dx, dt, reference = false) {
-    const bodies = data.threeBody.bodies.map((b, i) => {
+function multiBody(data, count, color, dx, dt, reference = false) {
+    // Identische Grundkonfiguration pro System; nur Körper 1 erhält den Positionsversatz.
+    const initialBodies = [...data.threeBody.bodies, ...data.threeBody.additionalBodies];
+    const bodies = initialBodies.slice(0, count).map((b, i) => {
         const position = new Vector(...b.position);
         if (i === 0) position.x += dx;
         const body = new Body(b.mass, position, new Vector(...b.velocity), color, b.size);
@@ -48,12 +50,12 @@ export class Scenario {
             this.systems = [orbitSystem(data, settings)];
             this.deltaTime = orbitStep;
         } else if (mode === "sensitivity") {
-            this.systems = colors.map((color, i) => triple(data, color, i * settings.dx, fixedStep));
+            this.systems = colors.map((color, i) => multiBody(data, settings.sensitivityCount ?? 3, color, i * settings.dx, fixedStep));
             this.deltaTime = fixedStep;
         } else {
             this.deltaTime = settings.dt;
-            this.systems = [triple(data, 0xeeeeee, 0, referenceStep, true),
-                            triple(data, 0x82b3e3, 0, settings.dt)];
+            this.systems = [multiBody(data, settings.predictionCount ?? 3, 0xeeeeee, 0, referenceStep, true),
+                            multiBody(data, settings.predictionCount ?? 3, 0x82b3e3, 0, settings.dt)];
             this.referenceSteps = Math.round(settings.dt / referenceStep);
         }
         this.bodies = this.systems.flatMap(s => s.bodies);

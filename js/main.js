@@ -7,7 +7,7 @@ const play = $("play-pause"), speedSelect = $("speed"), error = $("error-message
 const sidebar = $("sidebar"), menu = $("menu-toggle");
 const tabs = [...document.querySelectorAll("#tabs button")];
 const steps = [0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
-const settings = { planets: 2, massExponent: 2, dx: 0.2, dt: 0.02 };
+const settings = { planets: 2, massExponent: 2, dx: 0.2, dt: 0.02, sensitivityCount: 3, predictionCount: 3 };
 let data;
 try {
     const response = await fetch("./data/scenarios.json");
@@ -33,17 +33,15 @@ function updatePlayIcon() {
     play.setAttribute("aria-label", play.title);
 }
 function updateInfo() {
-    $("info-count").textContent = mode === "sensitivity" ? "10 × 3 Körper" : mode === "prediction" ? "2 × 3 Körper" : `n = ${world.bodies.length}`;
+    $("info-count").textContent = mode === "orbit" ? `n = ${world.bodies.length}` : `${world.systems.length} × ${world.systems[0].bodies.length} Körper`;
     $("info-time").textContent = `t = ${world.curTime.toFixed(3)} s`;
-    $("info-step").textContent = `Δt = ${world.deltaTime} s`;
-    const outside = world.bodies.filter(b => b.position.x < renderer.minX || b.position.x > renderer.maxX || b.position.y < renderer.minY || b.position.y > renderer.maxY).length;
-    $("info-offscreen").hidden = outside === 0;
-    $("info-offscreen").textContent = `${outside} außerhalb des Bildes`;
-    $("info-error").hidden = mode === "orbit";
-    if (mode !== "orbit") {
+    $("info-step").hidden = mode !== "prediction";
+    if (mode === "prediction") $("info-step").textContent = `Δt = ${world.deltaTime} s`;
+    $("info-error").hidden = mode !== "prediction";
+    if (mode === "prediction") {
         const value = formatError(world.deviation());
-        $("info-error").textContent = mode === "sensitivity" ? `Δr max = ${value}` : `ε = ${value}`;
-        if (mode === "prediction") $("error-value").textContent = `ε = ${value}`;
+        $("info-error").textContent = `Δd max = ${value}`;
+        $("error-value").textContent = `Δd max = ${value}`;
     }
 }
 function draw() {
@@ -54,19 +52,10 @@ function draw() {
 function updateSettings() {
     $("planet-value").textContent = settings.planets;
     $("mass-value").textContent = `${fmt(10 ** settings.massExponent, 2)} : 1`;
+    $("sensitivity-value").textContent = settings.sensitivityCount;
+    $("prediction-value").textContent = settings.predictionCount;
     $("dx-value").textContent = fmt(settings.dx, 2);
     $("dt-value").textContent = `${fmt(settings.dt, 4)} s`;
-}
-function updateColorLegend() {
-    if (mode !== "sensitivity") return;
-    const legend = $("color-legend");
-    legend.replaceChildren();
-    world.systems.forEach((system, i) => {
-        const span = document.createElement("span");
-        span.style.borderColor = "#" + system.bodies[0].color.toString(16).padStart(6, "0");
-        span.textContent = fmt(i * settings.dx, 2);
-        legend.append(span);
-    });
 }
 function pauseSimulation() {
     running = false;
@@ -83,7 +72,7 @@ function resetSimulation() {
     graph.reset();
     error.hidden = true;
     play.disabled = false;
-    updateSettings(); updateColorLegend();
+    updateSettings();
     renderer.resize(); draw();
 }
 // Die Zielzeit wächst mit real verstrichener Zeit, nicht mit der Bildrate.
@@ -142,6 +131,7 @@ function switchMode(next) {
 tabs.forEach(tab => tab.addEventListener("click", () => switchMode(tab.dataset.mode)));
 for (const [id, key, convert] of [
     ["planet-count", "planets", Number], ["central-mass", "massExponent", Number],
+    ["sensitivity-count", "sensitivityCount", Number], ["prediction-count", "predictionCount", Number],
     ["delta-x", "dx", Number], ["delta-t", "dt", value => steps[Number(value)]]
 ]) {
     $(id).addEventListener("input", event => {
