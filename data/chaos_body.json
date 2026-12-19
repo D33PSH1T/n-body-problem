@@ -1,0 +1,14 @@
+{
+    "simulation": {
+        "axies": {"x": [-500, 500], "y": [-500, 500]},
+        "delta_time": 0.0005,
+        "gravitation": 1
+    },
+    "bodys": [
+        {"mass": 1000000000, "position": [0, 0], "velocity": [0, 0], "color": 16776960, "size": 220},
+        {"mass": 50000000, "position": [100, 0], "velocity": [0, 3240], "color": 8565731, "size": 40},
+        {"mass": 100000000, "position": [-166, -55], "velocity": [370, -2547], "color": 13534321, "size": 60},
+        {"mass": 70000000, "position": [77, 178], "velocity": [-2185, 1339], "color": 9354649, "size": 50},
+        {"mass": 50000000, "position": [-86, -172], "velocity": [1395, -840], "color": 12360155, "size": 40}
+    ]
+}

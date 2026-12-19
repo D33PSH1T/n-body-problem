@@ -1,0 +1,291 @@
+{
+    "simulation": {
+        "axies": {
+            "x": [
+                -500,
+                500
+            ],
+            "y": [
+                -500,
+                500
+            ]
+        },
+        "delta_time": 0.0005,
+        "gravitation": 1
+    },
+    "bodys": [
+        {
+            "mass": 1000000000,
+            "position": [
+                0,
+                0
+            ],
+            "velocity": [
+                0,
+                0
+            ],
+            "color": 16776960,
+            "size": 220
+        },
+        {
+            "mass": 1,
+            "position": [
+                100,
+                0
+            ],
+            "velocity": [
+                0,
+                3162
+            ],
+            "color": 8421504,
+            "size": 18
+        },
+        {
+            "mass": 1,
+            "position": [
+                -100,
+                0
+            ],
+            "velocity": [
+                0,
+                -3162
+            ],
+            "color": 8421504,
+            "size": 18
+        },
+        {
+            "mass": 1,
+            "position": [
+                0,
+                140
+            ],
+            "velocity": [
+                -2673,
+                0
+            ],
+            "color": 10066329,
+            "size": 16
+        },
+        {
+            "mass": 1,
+            "position": [
+                0,
+                -140
+            ],
+            "velocity": [
+                2673,
+                0
+            ],
+            "color": 10066329,
+            "size": 16
+        },
+        {
+            "mass": 2,
+            "position": [
+                160,
+                90
+            ],
+            "velocity": [
+                -1149,
+                2043
+            ],
+            "color": 12632256,
+            "size": 20
+        },
+        {
+            "mass": 2,
+            "position": [
+                -160,
+                -90
+            ],
+            "velocity": [
+                1149,
+                -2043
+            ],
+            "color": 12632256,
+            "size": 20
+        },
+        {
+            "mass": 1,
+            "position": [
+                -180,
+                120
+            ],
+            "velocity": [
+                -1179,
+                -1768
+            ],
+            "color": 11184810,
+            "size": 14
+        },
+        {
+            "mass": 1,
+            "position": [
+                180,
+                -120
+            ],
+            "velocity": [
+                1179,
+                1768
+            ],
+            "color": 11184810,
+            "size": 14
+        },
+        {
+            "mass": 3,
+            "position": [
+                230,
+                0
+            ],
+            "velocity": [
+                0,
+                2085
+            ],
+            "color": 16737792,
+            "size": 22
+        },
+        {
+            "mass": 3,
+            "position": [
+                -230,
+                0
+            ],
+            "velocity": [
+                0,
+                -2085
+            ],
+            "color": 16737792,
+            "size": 22
+        },
+        {
+            "mass": 1,
+            "position": [
+                190,
+                190
+            ],
+            "velocity": [
+                -1364,
+                1364
+            ],
+            "color": 65280,
+            "size": 15
+        },
+        {
+            "mass": 1,
+            "position": [
+                -190,
+                -190
+            ],
+            "velocity": [
+                1364,
+                -1364
+            ],
+            "color": 65280,
+            "size": 15
+        },
+        {
+            "mass": 2,
+            "position": [
+                -260,
+                160
+            ],
+            "velocity": [
+                -948,
+                -1540
+            ],
+            "color": 65535,
+            "size": 18
+        },
+        {
+            "mass": 2,
+            "position": [
+                260,
+                -160
+            ],
+            "velocity": [
+                948,
+                1540
+            ],
+            "color": 65535,
+            "size": 18
+        },
+        {
+            "mass": 1,
+            "position": [
+                320,
+                40
+            ],
+            "velocity": [
+                -218,
+                1741
+            ],
+            "color": 16711935,
+            "size": 13
+        },
+        {
+            "mass": 1,
+            "position": [
+                -320,
+                -40
+            ],
+            "velocity": [
+                218,
+                -1741
+            ],
+            "color": 16711935,
+            "size": 13
+        },
+        {
+            "mass": 1,
+            "position": [
+                360,
+                -180
+            ],
+            "velocity": [
+                704,
+                1408
+            ],
+            "color": 255,
+            "size": 14
+        },
+        {
+            "mass": 1,
+            "position": [
+                -360,
+                180
+            ],
+            "velocity": [
+                -704,
+                -1408
+            ],
+            "color": 255,
+            "size": 14
+        },
+        {
+            "mass": 2,
+            "position": [
+                0,
+                420
+            ],
+            "velocity": [
+                -1543,
+                0
+            ],
+            "color": 16777215,
+            "size": 17
+        },
+        {
+            "mass": 2,
+            "position": [
+                0,
+                -420
+            ],
+            "velocity": [
+                1543,
+                0
+            ],
+            "color": 16777215,
+            "size": 17
+        }
+    ]
+}
